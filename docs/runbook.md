@@ -349,6 +349,7 @@ CA `caddy_data` volume'unda kalır; volume silinirse yeni CA üretilir ve test m
 | 2026-11-20 | P31 (macOS Hızlı Destek "Destek iste": firma zip yolu `@agentZipFirm`, iç uç `/internal/agent-ready/macos-firm`) + P32 kodu (imzasız gözetimsiz `unsigned-accepted` modu; staging modu değişmedi) + P28f-r4 (`MAC_AGENT_SIGNING`); macOS TEST zip 0.24.0 | `a26f712` / `a26f712d` (server + web + migrate; caddy yeniden yaratıldı) | `20261129000000_p31_request_client_os` (uygulandı; `/ready` → `migration: 20261129000000_p31_request_client_os`) | Ön kontrol: `BACKUP_EXPECTED_TRIGGERS` boş, `tenant_purge_jobs` satırı yok, `log_bin` `1 1`, tetikleyici 23. Ön yedek `20261120T015401Z` OK (`audit-sureklilik: ok seq=21`), `.env` yedeği `/root/.env.bak.p31.20261120T015359Z`. `.env`: `IMAGE_TAG`, `MAC_AGENT_SHA256` + `MAC_AGENT_SIGNING=adhoc` (publish-mac yazdı); P32 için yeni anahtar eklenmedi (staging `UNATTENDED_MODE=unsigned` + `DEPLOY_ENV=staging` yeni kurallardan geçer; `UNATTENDED_AGENT_VERSION` yalnız `unsigned-accepted`'te zorunlu, compose'un boş dizesi `withoutBlanks` ile tanımsız) — açılış logu `unattended.mode=unsigned deployEnv=staging`. Disk: build öncesi eski `1d706cef` imajları silindi (%78 → %75), build sonrası **%84** (`8de7a569` geri dönüş için duruyor; prune yapılmadı, `disk:*` alarmı açık). `git pull origin main` → `a26f712d`; Caddy 3. adıma kadar yeniden başlatılmadı (S-P31-1). `check-app-grants` **966/966 PASS**, FAIL 0. §32.2 m.3 iç uç: doğru ad **204**, yanlış label 404, maskeli URI 404, `.exe` 404 → Caddyfile çalışan caddy içinde stdin'den `validate` Valid → `up -d --force-recreate --no-deps caddy` (log: yalnız zararsız `tls internal` truststore satırı). `remote-watch`: `watch.env`'e `WATCH_DEPLOY_ENV=staging` eklendi (root 600), P32 betiği yeniden kuruldu; tur: `BILGI unattended-deploy-env OK DEPLOY_ENV=staging`, `unattended.state` ilk kez yazıldı (mode-changed ALERT yok), ALERT yalnız `disk:/`, `disk:/var/lib/docker`, `disk:/var/backups/remote` %84 + offsite uyarısı. macOS TEST zip 0.24.0 (§28f.4 yerel `--dir`, `golang:1.26.11-bookworm`, stg profili, ad-hoc, güncelleyici kapalı — `update-keys/` hâlâ yalnız README): ince ikililer arm64 `43caa4064e52492dee25ce7fb1c0e4504d063abcba8c8c7c9164e75bf79da502`, amd64 `67e03828ae65ecab24a85688b27f315408fdaeab579306935f06941193c3d3fc`; zip `351762167fb69c2b0814e7d797f46523379db956dbb18ae2a8f895818cb17ec0` (10 718 698 B, parmak izi `3bd7d70e`) — iki derleme + iki paketlemede aynı SHA; `publish-mac.sh --dir … --no-attestation` dry-run sonra `--ssh` → `dir-20261120020055-unattested`, kontrol SHA = `MAC_AGENT_SHA256`. Availability `{windows,macos,macosTestBuild,linux: true, macosSigning: adhoc}`. Dış duman (§32.2 m.6, ref maskeli): Mac UA Location `/downloads/NoktaDestek-<label>-<ref>.zip`, curl UA `.exe`, firma zip 200 `application/zip` + `content-disposition` adı, gövde SHA = zip SHA, bozuk label 404, jenerik zip 200; Caddy ve server logunda ref **0** (Caddy `NoktaDestek-***`). `/health` ve `/ready` iç ağdan 200, 4450 `/login` 200 (`/api/v1/health` uç yok → 404, beklenen). Server log `level 50` **0**. Sonraki yedek `20261120T020147Z` OK, `audit-sureklilik: ok seq=22`. Runbook düzeltmesi: §32.2 firma bağlantı yolu `/api/v1/public/agent/request-download`. **Açık:** gerçek Mac'te elle E-P31-1..7 (Destek iste akışı, kullanıcı); P32 K5 staging provası (`unsigned-accepted`, §27.9 m.2; Release yok); macOS CI `TestP28fK2AC392LateWindowExcluded` oynaklığı; disk %84 alarmı; P29 anahtar üretimi (0.24.0 da güncelleyicisiz). Rollback (§32.3 ters sıra): `git -C /opt/remote checkout 8de7a569 -- deploy/Caddyfile && docker compose up -d --force-recreate --no-deps caddy` → `IMAGE_TAG=8de7a569` → `docker compose up -d --no-deps server web` (mod `unsigned`, önce `off` gerekmez; sütun geri alınmaz); Mac zip için `publish-mac.sh --withdraw` |
 | 2026-11-20 | macOS TEST zip 0.24.1 — AC-392 yakalama gizlilik düzeltmesi (PR #40; yalnız Go istemci) | `57abc50` (sunucu imajı değişmedi, `a26f712d` kalır) | — | §28f.4 yerel `--dir` yolu (`golang:1.26.11-bookworm`, stg, ad-hoc, güncelleyicisiz): ince ikililer arm64 `32d1c79efc64ac7b15765fe8f85f2624ad15fa9a1ca63a8266653cd837860292`, amd64 `f4cfb68b0884c4181338265f793846165582cbd92500d7d3872b9dc99814ce20`; zip `4b35cbe0fe4da38fd22f49278108bf103cbb553c9bb1a948724794eb48f6f890` (10 718 752 B, parmak izi `de79ecc6`) — iki derleme + iki paketlemede aynı SHA. `publish-mac.sh --dir … --no-attestation` dry-run → `--ssh` (`dir-20261120040350-unattested`); kontrol SHA = `MAC_AGENT_SHA256`, `MAC_AGENT_SIGNING=adhoc`, server healthy. Availability `{windows,macos,macosTestBuild,linux: true, macosSigning: adhoc}`. Firma zip Mac UA ile 200 `application/zip` (gövde SHA = zip SHA), curl UA `.exe`, bozuk label 404, jenerik zip 200; Caddy/server logunda ref 0, server `level 50` 0. **Açık:** gerçek Mac'te AC-392 ve E-P31-1..7 elle testi. Geri alma: `publish-mac.sh --withdraw` ya da 0.24.0 zip'i (`351762167f…`) aynı `--dir` yoluyla yeniden yayınlamak |
 | 2026-11-20 | P29 — istemci/servis 0.24.2, **staging güncelleme anahtarları gömülü** (`UPDATE_ENV=staging`; 0.24.1 ile aynı kod, AC-392 düzeltmesi dahil) | `67ddc7c` (PR #41 `update-keys/{prod,staging}.pub`; sunucu imajı değişmedi, `a26f712d` kalır) | — | Yerel derleme, ana repo (worktree değil), temiz ağaç (`vcs.revision=67ddc7c`, `vcs.modified=false`), `golang:1.26.11-bookworm@sha256:dc40a13b…`, `docker run -e UPDATE_ENV=staging`, `SERVER=https://remote.noktabilisim.net`, `VER=0.24.2`; profiller §27.3 (servis), §28f.4 (macOS stg TEST, ad-hoc), §28g.5 (Linux TEST); Windows istemci `build.sh … noktadestek`. Dört ikili iki derlemede aynı SHA, zip iki paketlemede aynı SHA. **Anahtar doğrulaması ikili üzerinde** (`grep -a`; zip açılıp universal `Contents/MacOS/noktadestek`): staging etkin `6ZVV3puO…` + yedek `EDoSTq7Z…` dördünde var (`etkin,yedek` tek dize; universal'da iki dilim), prod etkin `nujInz4a…` + yedek `M9baj49j…` dördünde **yok**; `updateEnv=staging`: Linux kontrol derlemesinde (UPDATE_ENV boş) `staging` dizesi 0, anahtarlı ELF'te 1, anahtar dizesinin yanında `-X` verisi olarak (buildinfo `-trimpath` ile ldflags taşımaz). İkililer: Windows istemci 0.24.2 (doğrudan teslim, S13C-13; `/downloads/NoktaDestek.exe` değişmedi) `43459959b2b8cb295c346106f92fdc5f9c35a93738b0b709e29c1fac246da776`; servis 0.24.2 `8222cfb0e4f805f39a61b7821282f141bec94589f45bba0be6c3336ed63e0fc6` (13 646 336 B); macOS TEST zip 0.24.2 `778bbcabbc5ab6b704db1a0769d5be7dc736208cbc0c4efece37eea2a2005f40` (10 718 831 B, parmak izi `cc91d3a2`; ince arm64 `bca3e7c6b426705032323b012bc387eb5ccf4ef2223a019e4a4bc3356392bf32`, amd64 `387c1af7949dabbcfca833c43b156e2ff985e6d64444d99f97436668b6c3bae6`); Linux TEST ELF 0.24.2 `d632732b82279165cc30840d0464ee31b0a8674b80d8d9b2bb6a4eac49eec521` (16 019 685 B). `.env` yedeği `/root/.env.bak.p29-0242.20261120T094645Z`; üç betik dry-run → `--ssh … --deploy-dir /opt/remote/deploy`: servis `dir-20261120094653-unattested`, mac `dir-20261120094720-unattested` (adhoc), linux `dir-20261120094740-unattested`; `.env`'de değişen yalnız `UNATTENDED_AGENT_SHA256`, `MAC_AGENT_SHA256`, `LINUX_AGENT_SHA256` + publish-servis'in `dir-*` yayınında tasarım gereği yazdığı boş `UNATTENDED_AGENT_VERSION=` satırı (§27.3; önce satır yoktu, anlam aynı); `IMAGE_TAG`, `MAC_AGENT_SIGNING=adhoc`, `UPDATE_MANIFEST_PUBKEYS` (staging etkin,yedek) değişmedi. Duman: availability `{windows,macos,macosTestBuild,linux: true, macosSigning: adhoc}` (4450 ve alan adı); Mac UA firma linki 302 `/downloads/NoktaDestek-DemoFirma-<ref>.zip`, curl UA `.exe`; firma zip 200 `application/zip` + `content-disposition`, gövde SHA = zip SHA; bozuk label 404; `/downloads/NoktaDestek-macOS.zip` ve `/downloads/NoktaDestek-linux` gövde SHA = `.env` `MAC_AGENT_SHA256` / `LINUX_AGENT_SHA256`; servis konteyner içi SHA = `UNATTENDED_AGENT_SHA256`; `/health`, `/ready` iç ağdan 200, `/login` 200; Caddy/server logunda ref 0; server `level 50` 0 (yeniden yaratılmadan beri). `GET /api/v1/public/agent/update?platform=windows&arch=amd64|macos&arch=universal|linux&arch=amd64&component=client` → **204** (üçü). **Staging anahtarlı; manifest imzası yalnız CI'da (stg.remote yığını yok) → güncelleme dumanı yapılamadı, uç 204; prod'a terfide UPDATE_MANIFEST_PUBKEYS prod anahtarlarına çevrilmeli; son elle kurulum prod v0.24.2 (prod anahtarlı) etiket derlemesidir.** Disk %81 (değişmedi). Geri alma: servis önceki `e29b04d7…`, Linux `16ec1418…` (0.22.0), mac 0.24.1 zip `4b35cbe0…` aynı `--dir` yoluyla yeniden yayın (ikili elde değilse aynı commit'ten yeniden derlenir) ya da `publish-mac.sh`/`publish-linux.sh --withdraw` |
+| 2026-11-23 | **Prod** — P33 (macOS ses + tek pencere) + tema düğmesi (PR #45); istemci/servis **0.26.0** | `25343ce` / `25343ce5` (server + web + migrate; caddy değişmedi) | — (migration yok) | Ayrıntı ve risk kabulü: `docs/prod-acilis-kontrol.md` "Güncelleme (2026-11-23)". Ön yedek `20261123T000021Z` OK; `.env` yedeği `/root/.env.bak.p33.*`; `.env`'de `IMAGE_TAG` + yayın betiklerinin yazdığı SHA'lar. Release `v0.26.0` → `verify-and-publish`, `publish-mac` (adhoc), `publish-linux`, `publish-servis`, `publish-manifest` (`--tag`, attestation'lı). İndirmeler = Release `SHA256SUMS`. Server log `level 50` 0. Disk %73. Geri alma: `IMAGE_TAG=347c6ccb`; istemciler `--tag v0.25.1` ile yeniden yayın + `publish-manifest.sh --withdraw` gerekirse |
 
 Rollback hedefi: bir önceki satırdaki `IMAGE_TAG`; şema geri alması gerekiyorsa §6.
 
@@ -778,6 +779,9 @@ NoktaBilisim/Remote/.github/workflows/agent-win.yml --source-ref refs/tags/vX.Y.
   `DEPLOY_ENV=development`). Yalnız main push koşuları kabul edilir; koşu `success` değilse **reddedilir** (S6-5). Bilerek
   denemek için yalnız yerelde: `--run <id> --local --allow-failed-run` (etiket `run-<id>-failedrun`). Prod ve staging hedefi
   `run-*` etiketini zaten reddeder.
+- **Artifact saklama süresi:** main/PR ve `*-stg` paketleri **3 gün**, etiket paketleri 7 gün (yayın onayı bu süre içinde
+  verilir), ara derlemeler (`*-build-N`) 1 gün. `--run` / `--stg-run` için süresi dolan koşu yeniden çalıştırılır; 1 günden
+  eski koşuda "Re-run failed jobs" ara derlemeyi bulamazsa "Re-run all jobs" seçilir. Kalıcı kopya yalnız Release'tedir.
 - Not: PR ve `server_url=yer-tutucu` ile elle tetiklenen derlemelerde exe'ye `https://destek.example.invalid:4450` gömülür;
   gerçek `AGENT_SERVER_URL` yalnız main/etiket push'unda, staging adresi yalnız main'de elle tetiklemede (S6-4).
 
@@ -4868,7 +4872,7 @@ imzalı** macOS zip'i çıkar (Release + `macos-adhoc/v1` attestation; müşteri
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `apps/agent-win/build/macos/package.sh`                    | `bundle` / `sign` / `zip` / `check` / `adhoc` / `compare` (kullanım başlıkta)                                      |
 | `build/macos/Info.plist.tmpl` + `info-plist-keys.txt`      | Info.plist; anahtar kümesi izin listesiyle **tam** eşleşmeli (S-P28f-14)                                           |
-| `build/macos/entitlements.plist`                           | boş `<dict/>`; ad-hoc ve Developer ID aynı dosya (S-P28f-4/5)                                                      |
+| `build/macos/entitlements.plist`                           | P33'ten beri tam olarak `{device.audio-input}` (§33); ad-hoc ve Developer ID aynı dosya (S-P28f-4/5)               |
 | `build/macos/OKUBENI.txt`, `OKUBENI-stg.txt`               | zip'teki ikinci üst öğe (prod: "asla Yine de Aç istemez"; stg: TEST metni)                                         |
 | `apps/agent-win/test/trace-check-mac.sh` (K5)              | AC-394 iz testi (`snapshot` / `compare`, salt okunur); CI test-macos çağırır                                       |
 | `deploy/agent/publish-mac.sh` + `test-publish-mac-lock.sh` | yayın / geri alma; kilit testi                                                                                     |
@@ -5928,3 +5932,84 @@ Eski sunucu Mac kullanıcısına `.exe` yönlendirir → kılavuz "Mac'te Window
 
 `deploy/test-caddy.sh` → SONUÇ: GEÇTİ (P31: §15.1/1–7, kayma, geri alma provası; mutasyon: `header_up X-Forwarded-Uri "/downloads/***"`
 kopyalanırsa 9 FAIL — hata kapalı yönde görünür). `deploy/nginx/test-nginx.sh` → GEÇTİ (`limit_req` 7. istek 429).
+
+## 33. P33 — macOS sesli görüşme + pencere paylaşımı: paket, CI, yayın 0.26.0 (devops K3, 2026-11-22; mimari-p33 §5.2, §8, §10 K3; ADR-0043; S-P33-T-7/T-8, B-2, T2-1/T2-2)
+
+Yeni env değişkeni, migration, Caddy/nginx değişikliği **yok** (mimari-p33 §8.2, §8.5). Değişen yalnız macOS paketi ve CI.
+
+### 33.1 Değişen dosyalar (devops)
+
+| Dosya                                                 | Değişiklik                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/agent-win/build/macos/entitlements.plist`       | Tam olarak `com.apple.security.device.audio-input` (hardened runtime'da mikrofon için zorunlu). `allow-jit`, `allow-unsigned-executable-memory`, `disable-library-validation`, `device.camera` yok                                                                                                                                                  |
+| `Info.plist.tmpl` + `info-plist-keys.txt`             | `NSMicrophoneUsageDescription` = "Teknisyenle sesli görüşme için. Mikrofon yalnız siz Kabul'e tıkladığınızda açılır." (AC-554); izin listesine eklendi                                                                                                                                                                                              |
+| `package.sh`                                          | `check`: `NSCameraUsageDescription` yasak (B-2); mikrofon metni birebir; `entitlements.plist` = sabit `ENT_WANT`; imzadaki entitlement **dilim başına** (`--arch`) dosyayla tam eşit; `tcc-rehber-check.sh` çağrısı. Yeni `id <stg\|prod>`                                                                                                          |
+| `build/macos/tcc-rehber-check.sh` (yeni)              | Müşteri metinlerinde (`OKUBENI*`, kılavuz, README, `apps/web/messages/*.json`, `mac-guide.tsx`, `internal/ui/**/*.go`) `tccutil reset <Hizmet> <kimlik>` kimliği bilinen paket kimliği; kimliksiz / `reset All` / `sudo` / `csrutil` / `TCC.db` yasak; OKUBENI profil kimliği + Mikrofon satırı zorunlu; `--bundle-id` = paket `CFBundleIdentifier` |
+| `OKUBENI.txt`, `OKUBENI-adhoc.txt`, `OKUBENI-stg.txt` | Mikrofon izin adımı (istem → İzin Ver; "yalnız Nokta Destek açıkken istediği izni verin"); kaldırma yalnız `tccutil reset Microphone <profil kimliği>`. Mikrofon için "−" ile kaldırma yazılmadı (R-P33-10 doğrulanmadı)                                                                                                                            |
+| `apps/agent-win/test/trace-check-mac.sh`              | `--content <metin>`: önceki durumdan sonra değişen dosyaların **içeriğinde** ve birleşik logda arama (S-P33-T-8); başlıkta Mikrofon TCC istisnası                                                                                                                                                                                                   |
+| `.github/workflows/agent-win.yml`                     | `check`: darwin wazero yokluğu + `tcc-rehber-check.sh`; `test-macos`: macos-15 (macos-14 runner GitHub'da kaldırıldı), P33 sandbox/yoklama adımı, iz testinde `--content GIZLI-BASLIK-123` + pozitif kontrol                                                                                                                                        |
+
+### 33.2 CI denetimleri (ne kırmızı yapar)
+
+- **`check` "darwin ikilisinde wazero yok"**: `GOOS=darwin go list -deps ./cmd/noktadestek` çıktısında `tetratelabs/wazero` geçerse
+  kırmızı (her iki mimari; T3). Ses Mac'te AudioToolbox'tan gelir; biri darwin yoluna `internal/voice`'un wasm dosyasını bağlarsa yakalanır.
+- **`check` "TCC rehber metni"**: §33.1 kuralları. Kılavuza/web metnine `tccutil` komutu ekleyen kişi kimliği yazmak zorundadır.
+- **`package-mac` / `sign-mac` (`package.sh check`)**: Info.plist anahtar kümesi, `NSCameraUsageDescription` yokluğu, mikrofon metni,
+  entitlement kümesi (dosya + her dilimin imzası), hardened runtime, TCC rehber kimliği = paketin `CFBundleIdentifier`'ı (stg paketinde
+  `.stg`).
+- **`test-macos` (macos-15; macos-14 runner GitHub'da kaldırıldı, `fail-fast: false`)**: mevcut zorunlu liste (§28f.8). Yeni adım "P33 sandbox reddi +
+  yoklama testleri": `-run 'P33.*(Sandbox|Probe)|(Sandbox|Probe).*P33'`; adında `P33` + `Sandbox` geçen en az bir test ve `P33` + `Probe`
+  geçen en az bir test **PASS** olmalı, SKIP kırmızı (sandbox ve yoklama TCC/ekran gerektirmez; S-P33-T2-1 m.4, T2-2, T-4). **Ad
+  sözleşmesi** K1'e bağlıdır: K1 testleri bu adlarla gelmeden adım kırmızıdır (bilerek; yumuşatılmaz).
+- **İz testi yalnız macos-15'te** (paketleme + uygulamayı açma); önce `--content` pozitif kontrolü (yeni dosyadaki işaret yakalanmalı),
+  sonra AC-394 dizisi `--content GIZLI-BASLIK-123` ile. Runner'da TCC izni olmadığından ses/pencere oturumu CI'da **koşmaz**; gerçek
+  kapsam §33.4 elle senaryo + K2'nin Go başlık sızma testi.
+- İş adı `go test (macOS) + iz testi (macos-15)` oldu; `test-macos` main dalı koruma listesinde değil (§ "Branch protection"),
+  `approve` `needs.test-macos.result` matris toplamını okur → ek ayar yok.
+
+### 33.3 Yayın 0.26.0 (staging → prod; koordinatör uygular)
+
+Sıra (AC-553, mimari-p33 §4.3): **önce sunucu + web**, sonra istemci. Sözleşme değişmediği için 0.25.x istemciler 0.26.0 sunucuda aynen
+çalışır; etiket yalnız konsol metni.
+
+1. Ön koşul: P33 qa GEÇTİ + güvenlik Kritik/Yüksek 0; `ci` ve `agent-win` (yeni adımlar dahil) yeşil.
+2. **Staging sunucu/web**: normal deploy (§8). Env/migration yok.
+3. **Staging macOS TEST paketi**: §28f.4 "Staging TEST paketi" komutu `VER=0.26.0` ile (stg profili → `.stg` kimliği, OKUBENI-stg). Paket
+   `check: GEÇTİ (… entitlements {"com.apple.security.device.audio-input":true})` satırını basmalı. Windows/Linux §24.4 / §28g.5.
+4. **Elle D-listesi** (test-operatoru, macOS 14 veya 15 + 26; arm64 + Rosetta): AC-534..540, 542..551, 555 ve §33.4 iz senaryosu.
+5. **Prod**: etiket `v0.26.0` → `approve` (macOS maddesi: imza dalı `adhoc` + E-listesi) → §28f.9 ad-hoc prod yayını → §31.4 manifest.
+   P29 risk kabulü gereği ilk prod sürümde manifest provası atlanır (kullanıcı kararı, 2026-11-20).
+6. `MIN_AGENT_VERSION` **yükseltilmez** (0.25.1 kalır; ses Mac'te yalnız 0.26.0+ ile, eski Mac istemcide düğme pasif — AC-541).
+
+### 33.4 Elle iz senaryosu (AC-556; staging paketiyle) — DENENMEDİ, ilk koşuda doğrulanır
+
+1. Temiz kullanıcı hesabında: `bash apps/agent-win/test/trace-check-mac.sh snapshot /tmp/once.txt`.
+2. Başlığı `GIZLI-BASLIK-123` olan bir pencere açın (ör. TextEdit'te bu adla kaydedilmiş belge). Nokta Destek ile oturuma girin,
+   **pencere modunda** bu pencereyi paylaşın, sesli görüşmeyi kabul edin (Mikrofon istemi → İzin Ver), 1 dk konuşun, bitirin.
+3. Uygulama kapanınca: `bash apps/agent-win/test/trace-check-mac.sh compare /tmp/once.txt --since "<1. adım saati>" --bundle "<.app yolu>" --marker <kod> --content GIZLI-BASLIK-123`
+   → `SONUÇ: temiz`. **Yanlış pozitif**: başlığı taşıyan uygulamanın kendi kaydı (TextEdit `Saved Application State`, son belgeler,
+   Terminal geçmişi) `İZ: Content` olarak görünebilir — yol `net.noktabilisim.destek`/`noktadestek` içermiyorsa ve TextEdit/Terminal'e
+   aitse iz sayılmaz; test raporuna yolu yazın. İstemciye ait yol (`…noktabilisim…`, `$TMPDIR/noktadestek-*`) = gerçek iz → hata.
+4. TCC kaydı (Ekran Kaydı, Erişilebilirlik, Mikrofon) tek istisnadır; kaldırma: `tccutil reset Microphone net.noktabilisim.destek.stg`
+   (staging) / `… net.noktabilisim.destek` (prod). `sudo`, `tccutil reset All`, SIP kapatma, `TCC.db` düzenleme **asla** önerilmez.
+
+### 33.5 Geri alma (mimari-p33 §8.5)
+
+- İstemci: önceki etiketle yeniden yayın `deploy/agent/publish-mac.sh --tag v0.25.1` (Windows/Linux kendi betikleriyle). Sunucu/web geri
+  alınırsa yalnız konsol etiketi eski metne döner (sözleşme aynı).
+- Mac sesinde ciddi sorun (çökme, sandbox kaçışı şüphesi): acil düzeltme sürümünde `supported_darwin.go` false → ses pasif, pencere modu
+  sürer. Entitlement **kaldırılmaz** (eski paketlerle aynı kimlik davranışı; mikrofon zaten yalnız Kabul ile açılır).
+- Entitlement/plist değişikliği geri alınacaksa üç dosya birlikte: `entitlements.plist`, `package.sh` `ENT_WANT`, ADR revizyonu.
+
+### 33.6 Doğrulama komutları (yerel)
+
+- `sh apps/agent-win/build/macos/tcc-rehber-check.sh` → `GEÇTİ` (macOS ya da Linux).
+- macOS'ta sahte ikililerle paket akışı (Go gerekmez):
+  `clang -arch arm64 -o a64 m.c && clang -arch x86_64 -o x64 m.c && SOURCE_DATE_EPOCH=1763700000 apps/agent-win/build/macos/package.sh adhoc a64 x64 0.26.0 prod out NoktaDestek-macOS-0.26.0.zip`
+  (`m.c` = `int main(void){return 0;}`).
+- Denendi (2026-11-22, Apple Silicon macOS 26): stg ve prod `adhoc` → `check: GEÇTİ` (entitlement her iki dilimde `{device.audio-input}`).
+  Negatif: plist'e `NSCameraUsageDescription` → FAIL; imzaya fazladan `cs.allow-jit` → iki dilimde FAIL; `entitlements.plist`'e
+  `allow-jit` (dosya = imza) → `ENT_WANT` FAIL; OKUBENI-adhoc'ta `.stg` kimliği → FAIL; `sudo tccutil reset All` / kimliksiz
+  `tccutil reset Microphone` → FAIL. `trace-check-mac.sh --content`: `$TMPDIR`'e işaretli dosya → `İZ: Content`, çıkış 1; silince
+  temiz. wazero denetimi GO_IMAGE'da HEAD ağacında: darwin arm64/amd64 0 eşleşme, aynı komut windows/amd64'te 31 paket (grep çalışıyor).
+  `actionlint` + `shellcheck` temiz. CI macOS işleri ilk koşuda doğrulanır.
