@@ -135,11 +135,11 @@ if [ "${TURN_TEST_FW:-1}" = 1 ]; then
       P2="$(docker run -d --rm --network "$PNET" --entrypoint turnutils_peer "$IMAGE" -p "$cand")"
       sleep 1
       if udp_busy "$cand" && [ -n "$(docker ps -q --filter "id=$P2")" ]; then INP="$cand"; break; fi
-      docker rm -f "$P2" >/dev/null 2>&1; P2=""
+      docker rm -fv "$P2" >/dev/null 2>&1; P2=""
     fi
     cand=$((cand - 3))
   done
-  trap 'rm -f "$OUT"; docker rm -f "$P1" ${P2:+"$P2"} >/dev/null 2>&1' EXIT
+  trap 'rm -f "$OUT"; docker rm -fv "$P1" ${P2:+"$P2"} >/dev/null 2>&1' EXIT
   [ -n "$P2" ] || echo "WARN  aralık içi echo peer'ı için boş port bulunamadı ($INP..$cand); sonraki test düşecek"
   delivered() { grep -Eq 'Total lost packets 0 ' "$OUT"; }
   uclient fwin "$TURN_SECRET" 600 -e "$SELF" -r "$INP"

@@ -74,7 +74,7 @@ for p in "$DB_PORT" "$SERVER_PORT" "$WEB_PORT"; do
   if port_busy "$p"; then log "port $p dolu (başka bir e2e/geliştirme süreci?) — boşaltın veya E2E_*_PORT verin"; exit 2; fi
 done
 if docker ps -a --format '{{.Names}}' | grep -qx "$DB_CONTAINER"; then
-  log "konteyner $DB_CONTAINER zaten var (önceki koşudan kalmış olabilir): docker rm -f $DB_CONTAINER"; exit 2
+  log "konteyner $DB_CONTAINER zaten var (önceki koşudan kalmış olabilir): docker rm -fv $DB_CONTAINER"; exit 2
 fi
 
 # --- 0) Anlık görüntü (macOS APFS: cp -c klon, ~10 sn; diğer FS'de düz kopya) ---

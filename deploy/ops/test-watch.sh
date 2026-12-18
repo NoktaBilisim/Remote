@@ -20,7 +20,7 @@ cd "$(dirname "$0")"
 HERE="$PWD"
 C="${TEST_CONTAINER_NAME:-rs-watch-test-$$}"
 TMP="$(mktemp -d)"
-cleanup() { docker rm -f "$C" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
+cleanup() { docker rm -fv "$C" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
 trap cleanup EXIT
 
 cat >"$TMP/docker" <<'EOF'

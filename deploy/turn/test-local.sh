@@ -13,8 +13,8 @@ TURN_SECRET="$(openssl rand -hex 32)"
 export TURN_SECRET TURN_REALM=remote.test TURN_EXTERNAL_IP=172.31.250.2
 export TURN_PROMETHEUS_ADDRESS=0.0.0.0 TURN_TEST_CERT_DIR="$TMP/certs" TURN_LISTEN_IPS=auto
 export TURN_MAX_BPS=1000000 TURN_BPS_CAPACITY=0   # prod değerleri (mimari-p13 §7.4, G-P13b-1)
-cleanup() { docker ps -aq --filter name=remote-turn-test-x | xargs docker rm -f >/dev/null 2>&1 || true
-  docker rm -f remote-turn-test-fw >/dev/null 2>&1 || true; docker compose --env-file /dev/null down -v >/dev/null 2>&1 || true; rm -rf "$TMP"; }
+cleanup() { docker ps -aq --filter name=remote-turn-test-x | xargs docker rm -fv >/dev/null 2>&1 || true
+  docker rm -fv remote-turn-test-fw >/dev/null 2>&1 || true; docker compose --env-file /dev/null down -v >/dev/null 2>&1 || true; rm -rf "$TMP"; }
 trap cleanup EXIT
 TURN_CERT_OUT="$TMP/certs" ./gen-cert.sh 172.31.250.2 >/dev/null 2>&1
 echo "== yapılandırma (TURN_CONFIG_CHECK, secret maskeli)"
@@ -102,7 +102,7 @@ for _ in $(seq 20); do
     docker run -d --rm --name remote-turn-test-xpeer --network "container:$CID" --entrypoint turnutils_peer "$IMAGE" -p "$cand" >/dev/null
     sleep 1
     if inrange | grep -q "^0\.0\.0\.0:$cand\$"; then PEERP="$cand"; break; fi
-    docker rm -f remote-turn-test-xpeer >/dev/null 2>&1 || true
+    docker rm -fv remote-turn-test-xpeer >/dev/null 2>&1 || true
   fi
   cand=$((cand - 3))
 done
@@ -166,5 +166,5 @@ if [ "${TURN_TEST_CAP:-1}" = 1 ]; then
   if [ "$NA" -ge 63 ] && ! grep -Eq 'error 486|Cannot complete Allocation' "$TMP/probe.log" && grep -q 'Total lost packets 0' "$TMP/probe.log"; then
     echo "PASS  $NA allocation açıkken 64. allocation açıldı (rezervasyon yok)"
   else echo "FAIL  kapasite: açık $NA, 64. deneme: $(grep -Eo 'error [0-9]+|Cannot complete Allocation' "$TMP/probe.log" | head -1)"; exit 1; fi
-  docker ps -aq --filter name=remote-turn-test-xcap | xargs docker rm -f >/dev/null 2>&1 || true
+  docker ps -aq --filter name=remote-turn-test-xcap | xargs docker rm -fv >/dev/null 2>&1 || true
 fi

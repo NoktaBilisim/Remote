@@ -12,7 +12,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 C="rs-pguard-test-$$-$RANDOM"
 TMP="$(mktemp -d)"
-cleanup() { docker rm -f "$C" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
+cleanup() { docker rm -fv "$C" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
 trap cleanup EXIT
 
 cat >"$TMP/inner.sh" <<'EOF'

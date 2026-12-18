@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Remote Support — Tanıtım İnfografiği</title>
+<style>
+@page{size:1024px 1536px;margin:0}
+:root{--bg:#0b1020;--card:#121a30;--line:#24304f;--y:#facc15;--yd:#ca8a04;--t:#e8ecf6;--m:#9aa6c4;--g:#34d399;--b:#60a5fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1024px;height:1536px;background:var(--bg);color:var(--t);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:1024px;height:1536px;padding:26px 36px 26px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.logo{background:#fff;border-radius:12px;overflow:hidden;display:inline-block;box-shadow:0 0 0 1px var(--line)}.logo img{width:300px;display:block}
+h1{font-size:40px;line-height:1.06;margin-top:10px;font-weight:800;white-space:nowrap}
+h1 span{color:var(--y);display:block;font-size:44px}
+.sub{color:var(--y);font-weight:700;letter-spacing:.12em;font-size:14px;margin-top:8px}
+.lead{color:var(--m);font-size:14px;line-height:1.45;margin-top:6px;max-width:470px}
+.roles{width:420px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.roles h3{color:var(--y);font-size:13px;letter-spacing:.1em;text-align:center;margin-bottom:10px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rg h4{font-size:13px;color:var(--g);margin-bottom:6px;display:flex;gap:6px;align-items:center}
+.rg li{list-style:none;font-size:13px;color:var(--t);padding:3px 0 3px 18px;position:relative;line-height:1.3}
+.rg li:before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:700}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.num{width:30px;height:30px;border-radius:8px;background:var(--y);color:#1a1a1a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sh h2{font-size:17px;letter-spacing:.04em;color:var(--y);font-weight:800;text-transform:uppercase}
+.sh p{color:var(--m);font-size:13px;margin-left:auto;max-width:430px;text-align:right}
+.flow{display:flex;align-items:stretch;gap:8px}
+.step{flex:1;background:#0e1527;border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center}
+.step .ic{font-size:30px;color:var(--y);display:block;margin:0 auto 6px}
+.step b{display:block;font-size:13.5px;margin-bottom:3px}
+.step small{color:var(--m);font-size:11.5px;line-height:1.35;display:block}
+.arr{align-self:center;color:var(--yd);font-size:20px}
+.grid{display:grid;gap:10px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.f{background:#0e1527;border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.f .ic{font-size:22px;color:var(--y);margin-bottom:6px;display:block}
+.f b{font-size:14px;display:block;margin-bottom:3px}
+.f small{font-size:12px;color:var(--m);line-height:1.4;display:block}
+.vat{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.vat span{background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--y);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}
+.vat em{color:var(--m);font-size:12px;font-style:normal;margin-right:4px}
+.stack{display:flex;gap:10px;flex-wrap:wrap}
+.stack div{background:#0e1527;border:1px solid var(--line);border-radius:10px;padding:10px 14px;flex:1;min-width:150px}
+.stack b{font-size:12px;color:var(--yd);letter-spacing:.08em;display:block;margin-bottom:2px}.stack span{font-size:13px}
+.sec .row2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.note{border:1px dashed var(--yd);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--m);line-height:1.5}
+.note b{color:var(--y);display:flex;gap:6px;align-items:center;margin-bottom:4px;font-size:12.5px}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:#0e1527;border:1px solid var(--line);border-radius:12px;padding:12px 18px;flex:none}
+
+footer p{color:var(--t);font-size:14px;font-weight:600;text-align:center;line-height:1.4}footer p span{color:var(--y)}
+footer a{color:var(--y);font-weight:700;font-size:15px;text-decoration:none}
+.rg3{grid-template-columns:1fr 1fr 1fr;gap:10px}.roles .rg li{font-size:12px;padding-left:15px}.roles .rg h4{font-size:12.5px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.f.sm small{font-size:11.5px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chips span{background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.4);color:var(--y);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.f.sm .ic{display:inline-block;vertical-align:-4px;margin:0 7px 0 0;font-size:20px}.f.sm b{display:inline;margin-bottom:0}.f.sm small{margin-top:4px}.f.sm{padding:9px 12px}
+.sub2{display:none}
+.stack b{display:inline;margin-right:6px}.stack div{padding:7px 12px;min-width:120px;white-space:nowrap}.note{padding:9px 14px}
+</style></head><body><div class="page">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7.5 6.5H4a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7.5a1 1 0 0 0-1-1h-3.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2 2 0 0 1-3-3L18 9.6"/><path d="M14.7 6.3L17 4a4 4 0 0 0-5 5"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+<symbol id="build" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></symbol>
+<symbol id="log" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/><rect x="3" y="3" width="18" height="18" rx="3"/></symbol>
+<symbol id="queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.5"/></symbol>
+</defs></svg>
+
+<header>
+ <div>
+  <div class="logo"><img src="logo-kurumsal.png" alt="Nokta Bilişim"></div>
+  <h1>Müşterinin ekranına,<span>izinle ve kayıtlı bağlan.</span></h1>
+  <div class="sub">REMOTE SUPPORT · UZAKTAN DESTEK PLATFORMU</div>
+  <p class="lead">Kendi sunucunuzda çalışan, çok firmalı uzaktan destek. Müşteri izin verirse teknisyen kontrol eder; her onay ve işlem kayıtta kalır.</p>
+ </div>
+ <div class="roles">
+  <h3>KİM NE YAPAR?</h3>
+  <div class="rg rg3">
+   <div><h4><svg><use href="#phone"/></svg>Müşteri</h4><ul>
+    <li>Kodla katılır veya "Destek iste" der</li><li>Kontrolü onaylar, geri alır</li><li>Teknisyeni tek tıkla çıkarır</li></ul></div>
+   <div><h4><svg><use href="#wrench"/></svg>Teknisyen</h4><ul>
+    <li>Talebi kabul eder</li><li>Ekranı görür, kontrol ister</li><li>Dosya, sohbet, sesli görüşme</li></ul></div>
+   <div><h4><svg><use href="#users"/></svg>Yönetici</h4><ul>
+    <li>Kullanıcı, yetki, firma</li><li>Ayarlar ve denetim kaydı</li><li>Müşteri ve cihaz yönetimi</li></ul></div>
+  </div>
+ </div>
+</header>
+
+<section class="sec">
+ <div class="sh"><div class="num">1</div><h2>Bağlantıdan kayda 5 adım</h2><p>Görüntü iki taraf arasında doğrudan akar.</p></div>
+ <div class="flow">
+  <div class="step"><svg class="ic"><use href="#qr"/></svg><b>Kod veya talep</b><small>Link, 8 haneli kod ya da "Destek iste"</small></div><div class="arr">›</div>
+  <div class="step"><svg class="ic"><use href="#queue"/></svg><b>Bekleme odası</b><small>Talep kuyruğa düşer, teknisyen kabul eder</small></div><div class="arr">›</div>
+  <div class="step"><svg class="ic"><use href="#hand"/></svg><b>Müşteri onayı</b><small>KVKK aydınlatması ve izinler gösterilir</small></div><div class="arr">›</div>
+  <div class="step"><svg class="ic"><use href="#monitor"/></svg><b>Ekran &amp; kontrol</b><small>Canlı ekran; kontrol müşteri onayıyla</small></div><div class="arr">›</div>
+  <div class="step"><svg class="ic"><use href="#log"/></svg><b>Geçmiş &amp; denetim</b><small>Oturum geçmişi, not, CSV, denetim kaydı</small></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sh"><div class="num">2</div><h2>Müşteri tarafı: kurulumsuz</h2><p>Tek dosya, yönetici yetkisi istemez.</p></div>
+ <div class="grid g4">
+  <div class="f sm"><svg class="ic"><use href="#monitor"/></svg><b>Windows</b><small>Tek dosyalık program; firmayı hatırlar.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#phone"/></svg><b>macOS</b><small>Apple Silicon ve Intel; izinleri adım adım gösterir.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#server"/></svg><b>Linux</b><small>Ubuntu 22.04 / 24.04; tek satırlık komutla açılır.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#net"/></svg><b>Tarayıcı</b><small>Program indirmeden web talep formu.</small></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sh"><div class="num">3</div><h2>Oturum içinde</h2><p>Hassas her özellik için müşteri onayı.</p></div>
+ <div class="grid g3">
+  <div class="f sm"><svg class="ic"><use href="#cursor"/></svg><b>İzinli uzaktan kontrol</b><small>Her istek müşteri onayıyla açılır, tek tuşla geri alınır; uzaktan tıklama izin yerine geçmez.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#chat"/></svg><b>Sohbet &amp; dosya</b><small>Dosyayı alıcı onaylar; doğrudan ya da ClamAV virüs taramalı sunucu yolu.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#mic"/></svg><b>Sesli görüşme</b><small>Müşteri kabul etmeden mikrofon açılmaz; tek tıkla biter. Ses kaydedilmez.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#clip"/></svg><b>Pano &amp; yazdırma</b><small>Lisans anahtarını panoya koy; PDF'yi müşterinin yazıcısından bastır. Ayrı onayla.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#users"/></svg><b>Çoklu teknisyen</b><small>En çok 3 teknisyen; kontrol ve oturum devredilir. Gizli izleyici yoktur.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#rec"/></svg><b>Oturum kaydı (isteğe bağlı)</b><small>Firma açar, müşteri ayrı kutuyla izin verir; "Kayıt yapılıyor" göstergesi görünür.</small></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sh"><div class="num">4</div><h2>Gözetimsiz erişim &amp; yönetim</h2><p>Gizli izleme yoktur; her firmanın verisi ve markası ayrıdır.</p></div>
+ <div class="grid g3">
+  <div class="f sm"><svg class="ic"><use href="#server"/></svg><b>Gözetimsiz bağlantı</b><small>Sunucu ve kiosk için servis; kilit ekranı dahil.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#eye"/></svg><b>Telafi kontrolleri</b><small>Her bağlantıda 2FA ve e-posta bildirimi.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#build"/></svg><b>Firma &amp; müşteri</b><small>Müşteriye özel bağlantı ve web formu; CSV aktarma.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#users"/></svg><b>Müşteri portalı</b><small>Müşteri çalışanı talep ve oturum özetini görür.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#clock"/></svg><b>SLA &amp; mesai</b><small>Atama, öncelik, mesai saatleri; kaynak engelleme.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#mail"/></svg><b>Bildirimler</b><small>Firmanın SMTP'si; SMS ve WhatsApp.</small></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sh"><div class="num">5</div><h2>Güvenlik &amp; gizlilik</h2><p>Yetki her işlemde sunucuda denetlenir.</p></div>
+ <div class="grid g3">
+  <div class="f sm"><svg class="ic"><use href="#lock"/></svg><b>2FA &amp; güçlü şifre</b><small>TOTP ve kurtarma kodları; yöneticide zorunlu. Şifreler argon2id ile saklanır.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#shield"/></svg><b>Rol ve yetki anahtarları</b><small>Modül bazlı aç/kapa; kimse sahip olmadığı yetkiyi veremez. Firmalar birbirinin verisini göremez.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#log"/></svg><b>Değiştirilemez denetim</b><small>Kim, ne zaman, ne yaptı; kayıtlar uygulamadan da veritabanından da düzenlenemez.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#book"/></svg><b>KVKK uyumu</b><small>Sürümlü aydınlatma metni; saklama süresi dolunca kişisel veri anonimleşir.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#refresh"/></svg><b>Şifreli, imzalı yedek</b><small>Günlük şifreli yedek; imzası tutmayan yedek geri yüklenmez.</small></div>
+  <div class="f sm"><svg class="ic"><use href="#key"/></svg><b>İmzalı güncelleme</b><small>Programlar yeni sürümü yalnız imzasını doğrulayarak kurar; kalıcı silme (unutulma hakkı) desteklenir.</small></div>
+ </div>
+</section>
+
+<section>
+ <div class="stack">
+  <div><b>SUNUCU</b><span>Node.js · Fastify</span></div>
+  <div><b>ARAYÜZ</b><span>Next.js · React</span></div>
+  <div><b>VERİTABANI</b><span>MySQL</span></div>
+  <div><b>BAĞLANTI</b><span>WebRTC · TURN</span></div>
+  <div><b>WİNDOWS</b><span>Go</span></div>
+ </div>
+</section>
+
+<div class="note"><b><svg style="font-size:15px"><use href="#info"/></svg>Bilinmesi gerekenler</b>Mac uygulamasında sesli görüşme ve gözetimsiz erişim yoktur; Linux (Wayland) kontrolü sınırlıdır. Sohbet uçtan uca şifreli değildir.</div>
+
+<footer>
+ <p style="text-align:left;color:var(--m);font-style:italic;font-weight:500">2007'den beri teknolojideki noktanız…</p>
+ <p>Bağlan. <span>İzinle kontrol et.</span> Kayda al.</p>
+ <a>Nokta Bilişim</a>
+</footer>
+</div></body></html>

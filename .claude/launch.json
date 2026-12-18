@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tasarim-taslak",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "docs/tasarim"],
+      "port": 8765
+    },
+    {
+      "name": "web-mock-api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd apps/web && MOCK_API_PORT=4217 node e2e/mock-api.mjs"],
+      "port": 4217
+    },
+    {
+      "name": "web-akis",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd apps/web && cp -R .next/static .next/standalone/apps/web/.next/ && cp -R public .next/standalone/apps/web/ && API_INTERNAL_URL=http://127.0.0.1:4217 PUBLIC_BASE_URL=http://localhost:3217 PORT=3217 EDGE_PROXY_SECRET=e2e-only-edge-secret-not-for-production-000 HOSTNAME=127.0.0.1 NEXT_PUBLIC_RS_E2E=1 node .next/standalone/apps/web/server.js"],
+      "port": 3217
+    }
+  ]
+}

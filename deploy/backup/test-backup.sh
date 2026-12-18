@@ -17,7 +17,7 @@ PORT=$((34000 + RANDOM % 1000))
 TMP="$(mktemp -d)"
 cleanup() {
   docker exec "$H" sh -c 'cd /opt/tdeploy 2>/dev/null && docker compose down -v --remove-orphans' >/dev/null 2>&1 || true
-  docker rm -f "$H" >/dev/null 2>&1 || true
+  docker rm -fv "$H" >/dev/null 2>&1 || true
   # helper (etiketli); restore.sh scratch konteynerlerini kendi trap.iyle siler.
   docker ps -aq --filter "label=rstb.owner=$PROJ" | xargs -r docker rm -fv >/dev/null 2>&1 || true
   docker volume ls -q --filter "label=com.docker.compose.project=$PROJ" | xargs -r docker volume rm >/dev/null 2>&1 || true

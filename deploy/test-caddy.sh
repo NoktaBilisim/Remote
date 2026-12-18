@@ -25,7 +25,7 @@ NODE_IMAGE="$(sed -n 's/^ARG NODE_IMAGE=//p' ../apps/server/Dockerfile)"
 [ -n "$CADDY_IMAGE" ] && [ -n "$NODE_IMAGE" ] || { echo "imaj adı bulunamadı"; exit 2; }
 P="remote-caddy-test-$$"   # benzersiz ad: paralel koşular / paylaşılan Docker çakışmaz
 TMP="$(mktemp -d)"
-cleanup() { docker rm -f "$P-caddy" "$P-caddy-stg" "$P-caddy-rb" "$P-server" >/dev/null 2>&1 || true; docker network rm "$P" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
+cleanup() { docker rm -fv "$P-caddy" "$P-caddy-stg" "$P-caddy-rb" "$P-server" >/dev/null 2>&1 || true; docker network rm "$P" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
 trap cleanup EXIT
 if [ "${KEEP:-0}" = 1 ]; then trap - EXIT; fi   # KEEP=1: konteynerler incelemek için kalır (sonra elle rm)
 FAILS=0
@@ -369,7 +369,7 @@ H="$(curl -s -D - -o /dev/null "$SB/api/v1/files/avatar/T1/abcdefghijklmnop.webp
 printf '%s' "$H" | tr -d '\r' | grep -qi '^x-robots-tag: noindex, nofollow$' && pass "staging: proxy yanıtında (/api) X-Robots-Tag" || fail "staging /api başlık"
 docker exec "$P-caddy-stg" caddy adapt --config /etc/caddy/Caddyfile --adapter caddyfile 2>/dev/null | grep -q '"172.30.1.128/32"' \
   && pass "staging: 4451 trusted_proxies = CADDY_TRUSTED_PROXIES" || fail "staging trusted_proxies"
-docker rm -f "$P-caddy-stg" >/dev/null
+docker rm -fv "$P-caddy-stg" >/dev/null
 
 echo "== P31 geri alma provası: @agentZipFirm bloğu silinmiş Caddyfile (önceki sürüm) → firma zip 404, server'a gitmez"
 sed '/@agentZipFirm path_regexp/,/^'"$(printf '\t')"'}$/d' Caddyfile >"$TMP/Caddyfile.rollback"
@@ -388,7 +388,7 @@ else
     && pass "Caddyfile geri alındı → firma zip 404, forward_auth çağrılmadı" || fail "Caddyfile geri alma: $CODE"
   CODE="$(curl -s -o /dev/null -w '%{http_code}' "$RB/downloads/NoktaDestek-macOS.zip")"
   [ "$CODE" = 200 ] && pass "Caddyfile geri alındı → jenerik zip 200" || fail "geri alma jenerik zip: $CODE"
-  docker rm -f "$P-caddy-rb" >/dev/null
+  docker rm -fv "$P-caddy-rb" >/dev/null
 fi
 
 echo "== P19 web talep formu /r/<ref> (web:3000 testte yok → 502: erişim + hata logu birlikte sınanır)"

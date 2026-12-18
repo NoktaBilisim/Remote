@@ -15,7 +15,7 @@ HERE="$PWD"
 IMAGE="$(awk '/image: coturn\/coturn/ {print $2; exit}' docker-compose.yml)"
 P="rs-turn-hooktest-$$"
 TMP="$(cd "$(mktemp -d)" && pwd -P)"   # macOS: /var -> /private/var bağlantısı çözülür (hook bağlantılı yolu reddeder)
-cleanup() { docker rm -f "$P-coturn" "$P-linux" >/dev/null 2>&1 || true; docker network rm "$P" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
+cleanup() { docker rm -fv "$P-coturn" "$P-linux" >/dev/null 2>&1 || true; docker network rm "$P" >/dev/null 2>&1 || true; rm -rf "$TMP"; }
 trap cleanup EXIT
 FAILS=0
 pass() { echo "PASS  $*"; }

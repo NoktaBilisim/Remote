@@ -71,7 +71,7 @@ case "${1:-}" in
     echo "export TEST_MIGRATE_DATABASE_URL='mysql://migrator:$MIG_PW@127.0.0.1:$PORT/remote?allowPublicKeyRetrieval=true'"
     ;;
   down)
-    docker rm -f "$NAME" >/dev/null && echo "silindi: $NAME" >&2
+    docker rm -fv "$NAME" >/dev/null && echo "silindi: $NAME" >&2
     ;;
   *)
     echo "kullanım: $0 up|down" >&2; exit 2 ;;
